@@ -13,11 +13,18 @@ MESSAGE = (
 )
 
 
-def main() -> None:
-    text = MESSAGE.strip()
+def validate(text: str) -> list[str]:
+    """Return the words of a gate-valid entry, or raise AssertionError."""
     words = text.split()
+    assert text, "entry must not be blank"
     assert 1 <= len(text) <= 180, f"entry must be 1-180 chars, got {len(text)}"
     assert len(words) <= 25, f"entry must be at most 25 words, got {len(words)}"
+    return words
+
+
+def main() -> None:
+    text = MESSAGE.strip()
+    words = validate(text)
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
